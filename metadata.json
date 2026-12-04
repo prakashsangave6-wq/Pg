@@ -1,0 +1,6 @@
+{
+  "name": "P&G Academy 360°",
+  "description": "Cricket Strength & Conditioning Management System by Priya Geet Cricket Coach Pvt. Ltd.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

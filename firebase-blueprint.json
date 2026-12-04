@@ -1,0 +1,357 @@
+{
+  "entities": {
+    "UserAccount": {
+      "title": "UserAccount",
+      "description": "Authenticated user profile with role, preferences, and linked student IDs.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Firebase Auth UID matching document ID" },
+        "displayName": { "type": "string" },
+        "email": { "type": "string", "format": "email" },
+        "phone": { "type": "string" },
+        "role": { "type": "string", "enum": ["SUPER_ADMIN", "COACH", "PARENT"] },
+        "languageCode": { "type": "string", "enum": ["en", "mr"] },
+        "darkTheme": { "type": "boolean" },
+        "notificationsEnabled": { "type": "boolean" },
+        "academyOwnerUid": { "type": "string" },
+        "linkedStudentIds": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp" }
+      },
+      "required": ["userId", "displayName", "email", "role", "languageCode", "darkTheme", "notificationsEnabled", "academyOwnerUid", "linkedStudentIds", "createdAt", "updatedAt"]
+    },
+    "AcademySettings": {
+      "title": "AcademySettings",
+      "description": "Academy branding, holidays, timezone, and minor data retention settings.",
+      "type": "object",
+      "properties": {
+        "ownerUid": { "type": "string" },
+        "academyName": { "type": "string" },
+        "companyName": { "type": "string" },
+        "subtitle": { "type": "string" },
+        "timezone": { "type": "string" },
+        "holidays": { "type": "array" },
+        "dataRetentionDays": { "type": "integer" },
+        "consentPolicyVersion": { "type": "string" },
+        "authorizedUids": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerUid", "academyName", "companyName", "subtitle", "timezone", "holidays", "dataRetentionDays", "consentPolicyVersion", "authorizedUids", "createdAt", "updatedAt"]
+    },
+    "Coach": {
+      "title": "Coach",
+      "description": "Strength and conditioning coach profile and assigned batches.",
+      "type": "object",
+      "properties": {
+        "ownerUid": { "type": "string" },
+        "coachUid": { "type": "string" },
+        "fullName": { "type": "string" },
+        "email": { "type": "string", "format": "email" },
+        "phone": { "type": "string" },
+        "specialization": { "type": "string" },
+        "qualification": { "type": "string" },
+        "assignedBatchIds": { "type": "array" },
+        "status": { "type": "string", "enum": ["ACTIVE", "INACTIVE"] },
+        "staffUids": { "type": "array" },
+        "authorizedUids": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerUid", "fullName", "email", "phone", "specialization", "status", "assignedBatchIds", "staffUids", "authorizedUids", "createdAt", "updatedAt"]
+    },
+    "Batch": {
+      "title": "Batch",
+      "description": "Academy training batch with coach assignment, capacity, and weekly schedule.",
+      "type": "object",
+      "properties": {
+        "ownerUid": { "type": "string" },
+        "batchName": { "type": "string" },
+        "ageGroup": { "type": "string" },
+        "capacity": { "type": "integer" },
+        "coachId": { "type": "string" },
+        "coachName": { "type": "string" },
+        "coachUid": { "type": "string" },
+        "trainingDays": { "type": "array" },
+        "startTime": { "type": "string" },
+        "endTime": { "type": "string" },
+        "status": { "type": "string", "enum": ["ACTIVE", "INACTIVE"] },
+        "staffUids": { "type": "array" },
+        "authorizedUids": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerUid", "batchName", "ageGroup", "capacity", "coachId", "coachName", "trainingDays", "startTime", "endTime", "status", "staffUids", "authorizedUids", "createdAt", "updatedAt"]
+    },
+    "Student": {
+      "title": "Student",
+      "description": "Enrolled cricket academy student admission record with guardian consent and privacy metadata.",
+      "type": "object",
+      "properties": {
+        "ownerUid": { "type": "string" },
+        "studentCode": { "type": "string" },
+        "fullName": { "type": "string" },
+        "photoPath": { "type": "string" },
+        "dob": { "type": "string" },
+        "age": { "type": "integer" },
+        "gender": { "type": "string" },
+        "admissionDate": { "type": "string" },
+        "batchId": { "type": "string" },
+        "batchName": { "type": "string" },
+        "trainingSchedule": { "type": "string" },
+        "studentMobile": { "type": "string" },
+        "guardianName": { "type": "string" },
+        "guardianContact": { "type": "string" },
+        "guardianEmail": { "type": "string" },
+        "emergencyContact": { "type": "string" },
+        "address": { "type": "string" },
+        "schoolName": { "type": "string" },
+        "cricketRole": { "type": "string", "enum": ["BATSMAN", "BOWLER", "ALL_ROUNDER", "WICKETKEEPER"] },
+        "battingHand": { "type": "string" },
+        "bowlingStyle": { "type": "string" },
+        "trainingGoal": { "type": "string" },
+        "trainingRestrictions": { "type": "string" },
+        "guardianConsentSigned": { "type": "boolean" },
+        "consentSummary": { "type": "string" },
+        "admissionStatus": { "type": "string", "enum": ["ACTIVE", "INACTIVE", "COMPLETED"] },
+        "guardianUid": { "type": "string" },
+        "coachUid": { "type": "string" },
+        "staffUids": { "type": "array" },
+        "authorizedUids": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerUid", "studentCode", "fullName", "dob", "age", "admissionDate", "batchId", "batchName", "guardianName", "guardianContact", "emergencyContact", "cricketRole", "battingHand", "bowlingStyle", "guardianConsentSigned", "admissionStatus", "staffUids", "authorizedUids", "createdAt", "updatedAt"]
+    },
+    "AttendanceRecord": {
+      "title": "AttendanceRecord",
+      "description": "Daily student attendance with Asia/Kolkata check-in/out times, duration, and correction reason.",
+      "type": "object",
+      "properties": {
+        "ownerUid": { "type": "string" },
+        "studentId": { "type": "string" },
+        "studentCode": { "type": "string" },
+        "studentName": { "type": "string" },
+        "batchId": { "type": "string" },
+        "batchName": { "type": "string" },
+        "coachId": { "type": "string" },
+        "coachName": { "type": "string" },
+        "dateKey": { "type": "string" },
+        "status": { "type": "string", "enum": ["PRESENT", "ABSENT", "LEAVE", "HOLIDAY", "LATE"] },
+        "checkInEpochMs": { "type": "integer" },
+        "checkOutEpochMs": { "type": "integer" },
+        "checkInDisplay": { "type": "string" },
+        "checkOutDisplay": { "type": "string" },
+        "durationMinutes": { "type": "integer" },
+        "remarks": { "type": "string" },
+        "correctionReason": { "type": "string" },
+        "correctedByUid": { "type": "string" },
+        "guardianUid": { "type": "string" },
+        "staffUids": { "type": "array" },
+        "authorizedUids": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerUid", "studentId", "studentCode", "studentName", "batchId", "batchName", "coachName", "dateKey", "status", "checkInEpochMs", "checkOutEpochMs", "durationMinutes", "staffUids", "authorizedUids", "createdAt", "updatedAt"]
+    },
+    "WorkoutTemplate": {
+      "title": "WorkoutTemplate",
+      "description": "Reusable cricket strength and conditioning workout template.",
+      "type": "object",
+      "properties": {
+        "ownerUid": { "type": "string" },
+        "name": { "type": "string" },
+        "objective": { "type": "string" },
+        "ageGroup": { "type": "string" },
+        "category": { "type": "string" },
+        "exercises": { "type": "array" },
+        "staffUids": { "type": "array" },
+        "authorizedUids": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerUid", "name", "objective", "ageGroup", "category", "exercises", "staffUids", "authorizedUids", "createdAt", "updatedAt"]
+    },
+    "WorkoutLog": {
+      "title": "WorkoutLog",
+      "description": "Individual student daily S&C workout log and finalized daily training report.",
+      "type": "object",
+      "properties": {
+        "ownerUid": { "type": "string" },
+        "studentId": { "type": "string" },
+        "studentCode": { "type": "string" },
+        "studentName": { "type": "string" },
+        "studentAge": { "type": "integer" },
+        "batchId": { "type": "string" },
+        "batchName": { "type": "string" },
+        "coachId": { "type": "string" },
+        "coachName": { "type": "string" },
+        "dateKey": { "type": "string" },
+        "startTime": { "type": "string" },
+        "endTime": { "type": "string" },
+        "durationMinutes": { "type": "integer" },
+        "sessionObjective": { "type": "string" },
+        "warmupNotes": { "type": "string" },
+        "cooldownNotes": { "type": "string" },
+        "recoveryNotes": { "type": "string" },
+        "exercises": { "type": "array" },
+        "effortRating": { "type": "integer" },
+        "coachComments": { "type": "string" },
+        "nextSessionRecommendations": { "type": "string" },
+        "completedCount": { "type": "integer" },
+        "missedCount": { "type": "integer" },
+        "finalized": { "type": "boolean" },
+        "finalizedByUid": { "type": "string" },
+        "correctionReason": { "type": "string" },
+        "guardianUid": { "type": "string" },
+        "staffUids": { "type": "array" },
+        "authorizedUids": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerUid", "studentId", "studentCode", "studentName", "studentAge", "batchId", "batchName", "coachName", "dateKey", "startTime", "endTime", "durationMinutes", "sessionObjective", "exercises", "effortRating", "completedCount", "missedCount", "finalized", "staffUids", "authorizedUids", "createdAt", "updatedAt"]
+    },
+    "FitnessAssessment": {
+      "title": "FitnessAssessment",
+      "description": "Sports performance assessment record with protocol, unit, measurement, and improvement tracking.",
+      "type": "object",
+      "properties": {
+        "ownerUid": { "type": "string" },
+        "studentId": { "type": "string" },
+        "studentCode": { "type": "string" },
+        "studentName": { "type": "string" },
+        "batchId": { "type": "string" },
+        "batchName": { "type": "string" },
+        "coachId": { "type": "string" },
+        "coachName": { "type": "string" },
+        "testDate": { "type": "string" },
+        "testName": { "type": "string" },
+        "protocol": { "type": "string" },
+        "unit": { "type": "string" },
+        "measurement": { "type": "number" },
+        "previousResult": { "type": "number" },
+        "improvementPercent": { "type": "number" },
+        "higherIsBetter": { "type": "boolean" },
+        "coachObservation": { "type": "string" },
+        "guardianUid": { "type": "string" },
+        "staffUids": { "type": "array" },
+        "authorizedUids": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerUid", "studentId", "studentCode", "studentName", "batchId", "batchName", "coachName", "testDate", "testName", "protocol", "unit", "measurement", "previousResult", "improvementPercent", "higherIsBetter", "staffUids", "authorizedUids", "createdAt", "updatedAt"]
+    },
+    "AcademyNotification": {
+      "title": "AcademyNotification",
+      "description": "Scoped notifications and academy notices for staff and linked guardians.",
+      "type": "object",
+      "properties": {
+        "ownerUid": { "type": "string" },
+        "title": { "type": "string" },
+        "body": { "type": "string" },
+        "type": { "type": "string", "enum": ["REMINDER", "ATTENDANCE", "MISSED_SESSION", "ASSESSMENT", "REPORT", "COACH_UPDATE", "ANNOUNCEMENT"] },
+        "targetStudentId": { "type": "string" },
+        "targetBatchId": { "type": "string" },
+        "recipientUid": { "type": "string" },
+        "read": { "type": "boolean" },
+        "staffUids": { "type": "array" },
+        "authorizedUids": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerUid", "title", "body", "type", "read", "staffUids", "authorizedUids", "createdAt", "updatedAt"]
+    },
+    "AuditLog": {
+      "title": "AuditLog",
+      "description": "Immutable append-only audit log for attendance corrections, finalized workout edits, and privacy actions.",
+      "type": "object",
+      "properties": {
+        "ownerUid": { "type": "string" },
+        "action": { "type": "string" },
+        "entityType": { "type": "string" },
+        "entityId": { "type": "string" },
+        "actorUid": { "type": "string" },
+        "actorName": { "type": "string" },
+        "actorRole": { "type": "string" },
+        "reason": { "type": "string" },
+        "summary": { "type": "string" },
+        "staffUids": { "type": "array" },
+        "authorizedUids": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerUid", "action", "entityType", "entityId", "actorUid", "actorName", "actorRole", "reason", "summary", "staffUids", "authorizedUids", "createdAt"]
+    },
+    "ConsentRecord": {
+      "title": "ConsentRecord",
+      "description": "Guardian consent record for minor student data collection and photo usage.",
+      "type": "object",
+      "properties": {
+        "ownerUid": { "type": "string" },
+        "studentId": { "type": "string" },
+        "studentName": { "type": "string" },
+        "guardianName": { "type": "string" },
+        "guardianContact": { "type": "string" },
+        "consentVersion": { "type": "string" },
+        "photoConsent": { "type": "boolean" },
+        "dataProcessingConsent": { "type": "boolean" },
+        "healthNotesConsent": { "type": "boolean" },
+        "consentDate": { "type": "string" },
+        "guardianUid": { "type": "string" },
+        "staffUids": { "type": "array" },
+        "authorizedUids": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerUid", "studentId", "studentName", "guardianName", "guardianContact", "consentVersion", "photoConsent", "dataProcessingConsent", "healthNotesConsent", "consentDate", "staffUids", "authorizedUids", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserAccount" },
+      "description": "Authenticated user account profiles, roles, and UI/notification preferences."
+    },
+    "/academySettings/{ownerUid}": {
+      "schema": { "$ref": "#/entities/AcademySettings" },
+      "description": "Academy profile, holiday calendar, and data retention configuration."
+    },
+    "/coaches/{coachId}": {
+      "schema": { "$ref": "#/entities/Coach" },
+      "description": "Strength & Conditioning coach roster and batch assignments."
+    },
+    "/batches/{batchId}": {
+      "schema": { "$ref": "#/entities/Batch" },
+      "description": "Academy training batches, capacities, assigned coaches, and weekly schedules."
+    },
+    "/students/{studentId}": {
+      "schema": { "$ref": "#/entities/Student" },
+      "description": "Student admission records with guardian consent and privacy scoping."
+    },
+    "/attendance/{attendanceId}": {
+      "schema": { "$ref": "#/entities/AttendanceRecord" },
+      "description": "Daily attendance records keyed deterministically by studentId_dateKey to prevent duplicates."
+    },
+    "/workoutTemplates/{templateId}": {
+      "schema": { "$ref": "#/entities/WorkoutTemplate" },
+      "description": "Reusable cricket S&C workout templates."
+    },
+    "/workoutLogs/{workoutId}": {
+      "schema": { "$ref": "#/entities/WorkoutLog" },
+      "description": "Daily student strength & conditioning workouts and finalized training reports."
+    },
+    "/fitnessAssessments/{assessmentId}": {
+      "schema": { "$ref": "#/entities/FitnessAssessment" },
+      "description": "Sports performance fitness test records with unit and protocol matching."
+    },
+    "/notifications/{notificationId}": {
+      "schema": { "$ref": "#/entities/AcademyNotification" },
+      "description": "Scoped notifications and academy notices for staff and linked guardians."
+    },
+    "/auditLogs/{logId}": {
+      "schema": { "$ref": "#/entities/AuditLog" },
+      "description": "Immutable append-only audit trail for corrections and sensitive data operations."
+    },
+    "/consentRecords/{consentId}": {
+      "schema": { "$ref": "#/entities/ConsentRecord" },
+      "description": "Guardian consent records for minor student data privacy compliance."
+    }
+  }
+}
